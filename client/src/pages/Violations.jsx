@@ -137,18 +137,18 @@ export default function Violations() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-2xl p-6 text-white shadow-lg">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-5 text-white shadow-lg">
             <p className="text-red-100 text-sm font-medium">Total Violations</p>
             <p className="text-3xl font-bold">{totalViolations}</p>
           </div>
-          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-5 text-white shadow-lg">
             <p className="text-blue-100 text-sm font-medium">Active Cameras</p>
             <p className="text-3xl font-bold">{activeCameras}</p>
           </div>
-          <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white shadow-lg">
+          <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-5 text-white shadow-lg">
             <p className="text-orange-100 text-sm font-medium">
               Today's Violations
             </p>
@@ -157,10 +157,10 @@ export default function Violations() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left - CCTV Feed */}
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-200">
-            <div className="p-6 border-b border-gray-200 flex justify-between items-center">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 lg:col-span-2">
+            <div className="p-4 border-b border-gray-200 flex justify-between items-center">
               <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                 <Camera className="w-5 h-5 text-red-600" />
                 <span>Live Violation Feed</span>
@@ -182,7 +182,7 @@ export default function Violations() {
             </div>
 
             {/* CCTV Selection Buttons */}
-            <div className="px-6 py-4 border-b border-gray-200">
+            <div className="px-4 py-3 border-b border-gray-200">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-medium text-gray-700">
                   Camera Selection:
@@ -219,16 +219,16 @@ export default function Violations() {
               </div>
             </div>
 
-            <div className="p-6">
+            <div className="p-4">
               {cctv_feeds[activeCCTV].status === "Active" ? (
                 <img
                   key={activeCCTV}
                   src={cctv_feeds[activeCCTV].video}
                   alt={`CCTV Feed ${activeCCTV}`}
-                  className="w-full h-80 object-cover rounded-xl"
+                  className="w-full h-[500px] object-cover rounded-lg"
                 />
               ) : (
-                <div className="w-full h-80 bg-gray-200 rounded-xl flex items-center justify-center">
+                <div className="w-full h-[500px] bg-gray-200 rounded-lg flex items-center justify-center">
                   <div className="text-center">
                     <Camera className="w-12 h-12 text-gray-400 mx-auto mb-2" />
                     <p className="text-gray-500 font-medium">
@@ -257,8 +257,8 @@ export default function Violations() {
           </div>
 
           {/* Right - Violations List */}
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-200">
-            <div className="p-6 border-b border-gray-200 flex justify-between items-center">
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200">
+            <div className="p-4 border-b border-gray-200 flex justify-between items-center">
               <h2 className="text-xl font-semibold text-gray-900 flex items-center space-x-2">
                 <AlertTriangle className="w-5 h-5 text-red-600" />
                 <span>Recent Violations</span>
@@ -267,7 +267,7 @@ export default function Violations() {
                 {visibleCards.length} of {data.length}
               </span>
             </div>
-            <div className="p-6 max-h-96 overflow-y-auto space-y-4">
+            <div className="p-4 max-h-[600px] overflow-y-auto space-y-3">
               {visibleCards.map((item) => (
                 <div
                   key={item.id}
